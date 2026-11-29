@@ -51,6 +51,24 @@ docker compose up -d
 docker compose ps
 ```
 
+## Screenshots
+
+### Architecture
+
+<img width="4000" height="1938" alt="image" src="https://github.com/user-attachments/assets/f92af170-a98e-4689-971e-87f111676e89" />
+
+### Grafana dashboard (CPU, memory, anomalies, remediation actions)
+
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/318ff252-8f67-4961-971b-002672cc7568" />
+
+### Kubernetes deployment (pod, deployment and service running)
+
+<img width="1372" height="200" alt="image" src="https://github.com/user-attachments/assets/d284ec20-0af8-4465-853c-0f934f6831ff" />
+
+### Kibana log search (pipeline logs in Elasticsearch)
+
+![Uploading image.png…]()
+
 ## Machine Learning
 
 ### Isolation Forest
