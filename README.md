@@ -1,13 +1,15 @@
 # Intelligent AIOps Monitoring System
 
-An AI-driven IT operations monitoring system that combines machine learning, observability, containerization, and Kubernetes to detect infrastructure anomalies, estimate incident risk, and generate automated remediation decisions.
+An AIOps learning project that combines machine learning, observability, containerization and Kubernetes to detect infrastructure anomalies, estimate incident risk and recommend remediation actions.
+
+> **Note:** This project uses simulated infrastructure metrics and runs remediation in dry-run mode only. See [Limitations](#limitations).
 
 ## Overview
 
 The system processes infrastructure metrics through an end-to-end AIOps pipeline:
 
-```text
-Infrastructure Metrics
+```
+Infrastructure Metrics (simulated)
         ↓
 Isolation Forest Anomaly Detection
         ↓
@@ -22,7 +24,7 @@ Remediation Decision
 DRY_RUN Action
 ```
 
-The project demonstrates how machine learning can be integrated with modern monitoring and cloud-native technologies for intelligent IT operations.
+The project shows how machine learning can be combined with monitoring and cloud-native tools for IT operations.
 
 ## Key Features
 
@@ -36,14 +38,24 @@ The project demonstrates how machine learning can be integrated with modern moni
 - ELK Stack integration
 - Docker and Docker Compose
 - Kubernetes deployment
-- Automated remediation decision layer
+- Remediation decision layer
 - DRY_RUN remediation mode for safe testing
+
+## Quick Start
+
+```bash
+git clone https://github.com/Eshaal15/aiops-monitoring-system.git
+cd aiops-monitoring-system
+cp .env.example .env
+docker compose up -d
+docker compose ps
+```
 
 ## Machine Learning
 
 ### Isolation Forest
 
-The anomaly detection component analyzes infrastructure features including:
+The anomaly detection component analyzes these infrastructure features:
 
 - CPU usage
 - Memory usage
@@ -51,7 +63,7 @@ The anomaly detection component analyzes infrastructure features including:
 - Network traffic
 - Request rate
 
-A representative pipeline run generated **1,000 metric records** and detected **30 anomalies**.
+A representative pipeline run generated 1,000 metric records and detected 30 anomalies.
 
 ### LSTM
 
@@ -59,7 +71,7 @@ The LSTM model is used for infrastructure time-series prediction and contributes
 
 Model architecture:
 
-```text
+```
 LSTM(64)
     ↓
 Dropout
@@ -73,14 +85,12 @@ Dense(32)
 Dense(5)
 ```
 
-The model is used as part of the incident-risk scoring system.
-
-## Incident Risk
+### Incident Risk
 
 Incident risk combines:
 
-- Anomaly signal: **60%**
-- LSTM prediction risk: **40%**
+- Anomaly signal: 60%
+- LSTM prediction risk: 40%
 
 Risk thresholds:
 
@@ -90,31 +100,29 @@ Risk thresholds:
 | MEDIUM | >= 0.40 |
 | LOW | < 0.40 |
 
-The risk engine uses these thresholds to classify infrastructure observations and determine the appropriate remediation response.
+The risk engine uses these thresholds to classify observations and choose a remediation response.
 
 ## Remediation
 
 The remediation layer converts risk decisions into recommended actions.
 
-Current actions include:
+Current actions:
 
 - `no_action`
 - `restart_application`
 
-Remediation currently runs in `DRY_RUN` mode.
-
-This means the system generates and records remediation decisions without actually restarting production infrastructure.
+Remediation runs in **DRY_RUN mode**. The system generates and records remediation decisions without restarting any real infrastructure.
 
 A representative pipeline run generated:
 
-- **950** `no_action` decisions
-- **30** `restart_application` decisions
+- 950 `no_action` decisions
+- 30 `restart_application` decisions
 
 ## Observability
 
 ### Prometheus
 
-The application exposes monitoring metrics including:
+The application exposes these monitoring metrics:
 
 - `aiops_cpu_usage_percent`
 - `aiops_memory_usage_percent`
@@ -123,13 +131,13 @@ The application exposes monitoring metrics including:
 
 ### Grafana
 
-Grafana provides visualization of the monitoring metrics collected by Prometheus.
+Grafana visualizes the metrics collected by Prometheus.
 
 ### ELK Stack
 
 Application logs are processed through:
 
-```text
+```
 AIOps Application
        ↓
    Logstash
@@ -143,9 +151,9 @@ Kibana can be used to explore AIOps log data and visualize log activity by servi
 
 ## Containerization
 
-The project includes Docker and Docker Compose configurations for the AIOps application and monitoring stack.
+The project includes Docker and Docker Compose configurations for the AIOps application and the monitoring stack.
 
-Services include:
+Services:
 
 - AIOps application
 - Prometheus
@@ -154,13 +162,13 @@ Services include:
 - Logstash
 - Kibana
 
-Start the complete monitoring stack with:
+Start the complete monitoring stack:
 
 ```bash
 docker compose up -d
 ```
 
-Check the running containers with:
+Check the running containers:
 
 ```bash
 docker compose ps
@@ -170,79 +178,51 @@ docker compose ps
 
 The AIOps application is packaged as a Kubernetes Deployment with an associated Service.
 
-The Kubernetes configuration is located in:
+The Kubernetes configuration is in:
 
-```text
+```
 k8s/
 └── aiops-app.yaml
 ```
 
-The Kubernetes environment can be used to deploy and verify the containerized AIOps application and its pipeline.
-
 ## Project Structure
 
-```text
+```
 aiops-monitoring-system/
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── logs/
+├── k8s/
 ├── models/
+├── monitoring/
 ├── src/
 │   ├── data/
 │   ├── anomaly_detection/
 │   ├── prediction/
 │   ├── monitoring/
 │   └── remediation/
-├── monitoring/
-│   ├── prometheus/
-│   └── logstash/
-├── k8s/
-├── tests/
+├── .dockerignore
+├── .env.example
+├── .gitignore
 ├── Dockerfile
 ├── docker-compose.yml
-├── start.py
 ├── requirements.txt
+├── start.py
 └── README.md
 ```
 
 ## Technologies
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- TensorFlow / Keras
-- ONNX Runtime
-- Prometheus
-- Grafana
-- Elasticsearch
-- Logstash
-- Kibana
-- Docker
-- Docker Compose
-- Kubernetes
-- Git
-- GitHub
+Python, Pandas, NumPy, Scikit-learn, TensorFlow / Keras, ONNX Runtime, Prometheus, Grafana, Elasticsearch, Logstash, Kibana, Docker, Docker Compose, Kubernetes, Git and GitHub.
 
-## Purpose
+## Limitations
 
-This project demonstrates practical experience across:
+- Uses simulated infrastructure metrics, not data from real production systems.
+- Incident risk uses a heuristic weighting (60% anomaly signal, 40% LSTM prediction) and has not been tuned or validated.
+- Remediation runs in DRY_RUN mode only: it records decisions and does not restart anything.
+- Built as a learning project with AI-assisted guidance. It is not production-ready.
 
-- Artificial Intelligence
-- Machine Learning
-- AIOps
-- Observability
-- MLOps concepts
-- Containerization
-- Kubernetes
-- Monitoring
-- Log analytics
-- Automation
-- Cloud engineering concepts
+## Concepts Practiced
+
+Machine learning, AIOps, observability, MLOps concepts, containerization, Kubernetes, monitoring, log analytics and automation.
 
 ## Author
 
-**Eshaal**
-
-GitHub: **Eshaal15**
+Eshaal Khan: [github.com/Eshaal15](https://github.com/Eshaal15)
