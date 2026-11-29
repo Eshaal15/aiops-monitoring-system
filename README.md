@@ -67,7 +67,6 @@ docker compose ps
 
 ### Kibana log search (pipeline logs in Elasticsearch)
 
-![Uploading image.png…]()
 
 ## Machine Learning
 
