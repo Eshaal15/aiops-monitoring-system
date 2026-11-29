@@ -67,6 +67,7 @@ docker compose ps
 
 ### Kibana log search (pipeline logs in Elasticsearch)
 
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/6db38874-de2f-4e2f-ad66-96c7df5293a5" />
 
 ## Machine Learning
 
